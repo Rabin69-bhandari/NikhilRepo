@@ -1,26 +1,184 @@
+
 @import "tailwindcss";
 
+/* ========================================
+   1. ROOT DESIGN TOKENS
+======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand Colors */
+  --primary: #123D32;
+  --primary-hover: #1B5945;
+  --accent: #B8E4C7;
+  --action: #16834A;
+
+  /* Background Colors */
+  --background: #F5F8F4;
+  --surface: #FFFFFF;
+  --surface-muted: #E8F0E9;
+
+  /* Text Colors */
+  --foreground: #172E25;
+  --text-secondary: #52645A;
+  --text-muted: #718078;
+
+  /* Borders */
+  --border: #D5E0D6;
+  --border-strong: #B9C9BC;
+
+  /* Status Colors */
+  --status-submitted: #2563EB;
+  --status-review: #D97706;
+  --status-progress: #7C3AED;
+  --status-resolved: #16834A;
+  --status-rejected: #DC2626;
+
+  /* UI Colors */
+  --success: #16834A;
+  --warning: #D97706;
+  --danger: #DC2626;
+  --info: #2563EB;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
 }
 
+/* ========================================
+   2. TAILWIND THEME CONFIGURATION
+======================================== */
+
 @theme inline {
+  /* Brand */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-action: var(--action);
+
+  /* Backgrounds */
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+
+  /* Text */
   --color-foreground: var(--foreground);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  /* Borders */
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  /* Status */
+  --color-status-submitted: var(--status-submitted);
+  --color-status-review: var(--status-review);
+  --color-status-progress: var(--status-progress);
+  --color-status-resolved: var(--status-resolved);
+  --color-status-rejected: var(--status-rejected);
+
+  /* UI */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+
+  /* Fonts */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ========================================
+   3. GLOBAL RESET & BASE STYLES
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ========================================
+   4. SELECTION
+======================================== */
+
+::selection {
+  background: var(--accent);
+  color: var(--primary);
+}
+
+/* ========================================
+   5. SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* ========================================
+   6. FORM ELEMENTS
+======================================== */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  color: var(--foreground);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* ========================================
+   7. LINKS
+======================================== */
+
+a {
+  
+  text-decoration: none;
+}
+
+/* ========================================
+   8. ACCESSIBILITY
+======================================== */
+
+:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 3px;
 }
